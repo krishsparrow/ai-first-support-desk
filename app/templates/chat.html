@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Customer chat · Ledgerline{% endblock %}
+{% block body %}
+<div class="split">
+  <aside>
+    <h2>Start a conversation</h2>
+    <form method="post" action="/chat/send" class="stack">
+      <label>Account
+        <select name="account">{% for a in accounts %}<option>{{ a.name }}</option>{% endfor %}</select>
+      </label>
+      <label>Channel
+        <select name="channel"><option value="chat">In-app chat</option><option value="email">Email (simulated)</option><option value="slack">Slack (simulated)</option></select>
+      </label>
+      <label>Message<textarea name="text" rows="4" required placeholder="We keep getting 429s on the Screen API. What's our limit?"></textarea></label>
+      <button>Send</button>
+    </form>
+    <h2>Recent</h2>
+    <ul class="recent">
+      {% for r in recent %}
+      <li><a href="/chat?conv={{ r.id }}">conv-{{ r.id }} · {{ r.account }}</a> <span class="pill {{ r.status }}">{{ r.status }}</span></li>
+      {% endfor %}
+    </ul>
+  </aside>
+  <section>
+    {% if convo %}
+      <div id="thread">{% include "_thread.html" %}</div>
+      <form hx-post="/chat/send" hx-target="#thread" hx-swap="innerHTML" hx-on::after-request="this.reset()" class="composer">
+        <input type="hidden" name="conv" value="{{ convo.id }}">
+        <textarea name="text" rows="2" required placeholder="Reply as the customer..."></textarea>
+        <button>Send <span class="htmx-indicator">…</span></button>
+      </form>
+    {% else %}
+      <p class="muted">Pick an account and send a message. Each message runs the full pipeline; it takes a few seconds in live mode.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{
+ "output": {
+  "intent": "how_to",
+  "product_line": "Monitor",
+  "urgency": "normal",
+  "confidence": 0.9,
+  "hard_policy": false,
+  "hard_policy_reason": "",
+  "needs_engineering": false,
+  "summary": "Customer wants to know whether a rule created yesterday will flag transactions from last month."
+ },
+ "model": "claude-haiku-5-5",
+ "prompt_version": "1.1.0",
+ "latency_ms": 1990,
+ "input_tokens": 1923,
+ "output_tokens": 208,
+ "cost_usd": 0.0002963
+}

@@ -1,0 +1,17 @@
+{
+ "output": {
+  "bullets": [
+   "Customer wants all case data for their org deleted because they are winding down the project.",
+   "Nothing yet; no troubleshooting or verification steps taken, and the customer gave no further detail.",
+   "Northwind Compliance, Enterprise tier, NA region, Exchange compliance segment; CSM is Dana Ortiz. No deadline stated in the conversation.",
+   "Confirm the requester is an authorized admin for the org, clarify scope (case data only vs. full account closure) and any retention or legal-hold requirements, then route through the data deletion process and loop in CSM Dana Ortiz.",
+   "Not auto-resolved due to hard policy: data deletion requests require human handling."
+  ]
+ },
+ "model": "claude-sonnet-5-5",
+ "prompt_version": "1.0.0",
+ "latency_ms": 2716,
+ "input_tokens": 654,
+ "output_tokens": 227,
+ "cost_usd": 0.003578
+}

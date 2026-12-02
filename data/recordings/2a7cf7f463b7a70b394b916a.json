@@ -1,0 +1,18 @@
+{
+ "output": {
+  "intent": "data_request",
+  "product_line": "Trace",
+  "urgency": "normal",
+  "confidence": 0.9,
+  "hard_policy": true,
+  "hard_policy_reason": "data deletion",
+  "needs_engineering": false,
+  "summary": "Customer wants all case data for their organization deleted because they are winding down the project."
+ },
+ "model": "claude-haiku-5-5",
+ "prompt_version": "1.1.0",
+ "latency_ms": 937,
+ "input_tokens": 1924,
+ "output_tokens": 101,
+ "cost_usd": 0.0002429
+}

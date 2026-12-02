@@ -1,0 +1,18 @@
+{
+ "output": {
+  "intent": "policy_sensitive",
+  "product_line": "Screen",
+  "urgency": "normal",
+  "confidence": 0.92,
+  "hard_policy": true,
+  "hard_policy_reason": "Question about whether a specific address is linked to a sanctioned entity and a dispute over its risk score",
+  "needs_engineering": false,
+  "summary": "Customer asks whether address 0x3f5c...9a1b is linked to a sanctioned entity and disputes its high risk score."
+ },
+ "model": "claude-haiku-5-5",
+ "prompt_version": "1.1.0",
+ "latency_ms": 1760,
+ "input_tokens": 1947,
+ "output_tokens": 150,
+ "cost_usd": 0.00026970000000000005
+}

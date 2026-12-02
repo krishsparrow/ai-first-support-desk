@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}#support-escalations · Ledgerline{% endblock %}
+{% block body %}
+<h1>#support-escalations <span class="muted">(simulated)</span></h1>
+<p class="muted">Every escalation and quarantine posts here. Critical issues from Enterprise accounts are marked PAGE. With Slack enabled, the same posts go to the real channel.</p>
+<ul class="feed">
+  {% for i in items %}
+  <li class="{{ i.kind }}"><span class="kind">{{ i.kind }}</span> {{ i.text }} <a href="/console/{{ i.conversation_id }}">open</a> <span class="muted">{{ i.created_at[11:16] }} UTC</span></li>
+  {% else %}<li class="muted">Quiet so far.</li>{% endfor %}
+</ul>
+{% endblock %}

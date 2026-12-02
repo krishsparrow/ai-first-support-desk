@@ -1,0 +1,18 @@
+{
+ "output": {
+  "intent": "bug_report",
+  "product_line": "Monitor",
+  "urgency": "high",
+  "confidence": 0.85,
+  "hard_policy": false,
+  "hard_policy_reason": "",
+  "needs_engineering": true,
+  "summary": "Northwind reports Monitor alert volume dropped about 70% since yesterday without rule changes, and asks Ledgerline to investigate (request id req_8f21c)."
+ },
+ "model": "claude-haiku-5-5",
+ "prompt_version": "1.1.0",
+ "latency_ms": 2813,
+ "input_tokens": 1954,
+ "output_tokens": 414,
+ "cost_usd": 0.00040239999999999997
+}

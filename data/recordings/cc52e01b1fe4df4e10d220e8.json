@@ -1,0 +1,17 @@
+{
+ "output": {
+  "status": "answered",
+  "answer": "SCIM provisioning is available on Enterprise only, so it is not available on your Growth plan. On your plan, admins add and remove users manually under Settings \u2192 Users. SAML SSO with Okta is supported on all plans and is set up by org admins under Settings \u2192 Security.",
+  "citations": [
+   "KB-010"
+  ],
+  "grounded": true,
+  "unsupported_claims": []
+ },
+ "model": "claude-sonnet-5-5",
+ "prompt_version": "1.1.0",
+ "latency_ms": 1874,
+ "input_tokens": 1559,
+ "output_tokens": 130,
+ "cost_usd": 0.004418
+}

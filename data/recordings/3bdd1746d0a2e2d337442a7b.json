@@ -1,0 +1,35 @@
+{
+ "output": {
+  "symptom": "Alert volume down ~70% day-over-day with no rule changes; webhook delivery log shows 200s",
+  "impact": {
+   "value": "Northwind Compliance (Enterprise, NA, Exchange compliance) is receiving about 70% fewer alerts than usual, so they may be missing compliance alerts they would normally receive.",
+   "ask_customer": null
+  },
+  "urgency_why": "Enterprise exchange compliance customer; a drop over 50% day-over-day with no rule changes meets the KB-006 threshold for reporting to support, and missed alerts could mean missed compliance events.",
+  "repro_steps": [
+   "UNKNOWN \u2014 ask customer for the steps that produce the problem"
+  ],
+  "expected": {
+   "value": "Alert volume stays roughly in line with the account's usual level when no rules have changed (per KB-006, a drop over 50% day-over-day with no rule changes is abnormal).",
+   "ask_customer": null
+  },
+  "actual": {
+   "value": "Alert volume dropped about 70% since yesterday with no rule changes.",
+   "ask_customer": null
+  },
+  "evidence": {
+   "value": "Request id req_8f21c (provided by customer). Webhook delivery log shows 200s. Customer says the drop began 'yesterday'; no exact start time given.",
+   "ask_customer": null
+  },
+  "already_ruled_out": {
+   "value": "Customer states no rules were changed. Webhook delivery log shows 200s, so no failed deliveries. Note: the audit log was not explicitly confirmed as checked.",
+   "ask_customer": null
+  }
+ },
+ "model": "claude-sonnet-5-5",
+ "prompt_version": "1.0.0",
+ "latency_ms": 4389,
+ "input_tokens": 1919,
+ "output_tokens": 498,
+ "cost_usd": 0.008818
+}

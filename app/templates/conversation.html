@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}conv-{{ convo.id }} · Ledgerline{% endblock %}
+{% block body %}
+<div class="conv-head">
+  <h1>conv-{{ convo.id }} <span class="pill {{ convo.status }}">{{ convo.status }}</span></h1>
+  <div class="muted">{{ convo.channel }} · queue {{ convo.queue or "–" }} · priority {{ convo.priority }} · {{ convo.intent or "unclassified" }} / {{ convo.product_line or "–" }} · urgency {{ convo.urgency or "–" }} · AI cost ${{ "%.4f"|format(cost) }}</div>
+  {% if convo.reason %}<div class="why">Decision: <b>{{ convo.reason }}</b></div>{% endif %}
+</div>
+<div class="cols">
+  <section>
+    <h2>Conversation</h2>
+    <div class="thread">
+      {% for m in msgs %}
+      <div class="msg {{ m.author }}">
+        <div class="who">{{ {"customer": "Customer", "ai": "Ledgerline AI", "agent": "Specialist"}[m.author] }}</div>
+        <div class="text">{{ m.text }}</div>
+        {% set cites = m.citations | fromjson %}
+        {% if cites %}<div class="cites">Sources: {% for c in cites %}<span class="kb" title="{{ kb[c].title if c in kb }}">{{ c }}</span>{% endfor %}</div>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+
+    {% if convo.status == "escalated" %}
+    <h2>Reply as specialist</h2>
+    <form method="post" action="/console/{{ convo.id }}/reply" class="stack">
+      <textarea name="text" rows="5" required>{{ convo.draft_answer }}</textarea>
+      {% if convo.draft_answer %}<p class="muted">Prefilled with the AI's draft, which did not pass the gate. Accept as is, edit, or replace it.</p>{% endif %}
+      <div class="row">
+        <button name="close" value="">Send reply</button>
+        <button name="close" value="1" class="secondary">Send and close</button>
+      </div>
+    </form>
+    {% if not ticket %}
+    <form method="post" action="/console/{{ convo.id }}/escalate_eng"><button class="secondary">Escalate to engineering (draft ticket)</button></form>
+    {% endif %}
+    {% elif convo.status == "quarantined" %}
+    <h2>Quarantine review</h2>
+    <p>Flagged by the security screen. If it's a false positive, release it to a regional queue.</p>
+    <form method="post" action="/console/{{ convo.id }}/release" class="row">
+      <select name="queue"><option>NA</option><option>EMEA</option><option>APAC</option></select>
+      <button class="secondary">Release to queue</button>
+    </form>
+    {% endif %}
+  </section>
+
+  <section>
+    <div class="panel">
+      <h3>CRM (mock)</h3>
+      <dl>
+        <dt>Account</dt><dd>{{ account.name }}</dd>
+        <dt>Tier</dt><dd>{{ account.tier }}</dd>
+        <dt>Region</dt><dd>{{ account.region }}</dd>
+        <dt>CSM</dt><dd>{{ account.csm }}</dd>
+        <dt>ARR band</dt><dd>{{ account.arr_band }}</dd>
+        <dt>Segment</dt><dd>{{ account.segment }}</dd>
+      </dl>
+    </div>
+    {% if handoff %}
+    <div class="panel">
+      <h3>Handoff summary</h3>
+      <ul>{% for b in handoff.bullets | fromjson %}<li>{{ b }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+    {% if ticket %}
+    <div class="panel">
+      <h3>Engineering ticket</h3>
+      <pre class="ticket">{{ ticket.body }}</pre>
+    </div>
+    {% endif %}
+    <div class="panel">
+      <h3>Reasoning trace</h3>
+      <table class="trace">
+        <thead><tr><th>Stage</th><th>Model</th><th>Prompt</th><th>ms</th><th>$</th></tr></thead>
+        <tbody>
+        {% for d in decisions %}
+        <tr>
+          <td><details><summary>{{ d.stage }}</summary><pre>{{ d.output_json | fromjson | tojson(indent=2) }}</pre><div class="muted">input sha256 {{ d.input_hash }}</div></details></td>
+          <td>{{ d.model }}</td><td>{{ d.prompt_version }}</td><td>{{ d.latency_ms }}</td><td>{{ "%.4f"|format(d.cost_usd) }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}

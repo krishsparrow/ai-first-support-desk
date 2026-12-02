@@ -1,0 +1,10 @@
+[
+  {"id": "acc_northwind", "name": "Northwind Compliance", "tier": "Enterprise", "region": "NA", "csm": "Dana Ortiz", "arr_band": "$250k-$500k", "slack_channel": "ext-northwind", "segment": "Exchange compliance"},
+  {"id": "acc_helvetia", "name": "Helvetia Payments", "tier": "Growth", "region": "EMEA", "csm": "Lukas Brenner", "arr_band": "$50k-$100k", "slack_channel": "ext-helvetia", "segment": "Payments"},
+  {"id": "acc_straits", "name": "Straits Exchange", "tier": "Enterprise", "region": "APAC", "csm": "Mei Lin Tan", "arr_band": "$250k-$500k", "slack_channel": "ext-straits", "segment": "Exchange"},
+  {"id": "acc_ftu9", "name": "Federal Task Unit 9", "tier": "Enterprise", "region": "NA", "csm": "Marcus Hale", "arr_band": "$500k+", "slack_channel": "ext-ftu9", "segment": "Public sector"},
+  {"id": "acc_andes", "name": "Andes Custody", "tier": "Standard", "region": "NA", "csm": "Sofia Rojas", "arr_band": "<$50k", "slack_channel": "ext-andes", "segment": "Custodian"},
+  {"id": "acc_rhein", "name": "Rhein Analytics", "tier": "Standard", "region": "EMEA", "csm": "Jonas Weber", "arr_band": "<$50k", "slack_channel": "ext-rhein", "segment": "Advisory"},
+  {"id": "acc_kowhai", "name": "Kowhai Digital", "tier": "Growth", "region": "APAC", "csm": "Aroha Ngata", "arr_band": "$50k-$100k", "slack_channel": "ext-kowhai", "segment": "Fintech"},
+  {"id": "acc_baltic", "name": "Baltic Ledger Bank", "tier": "Enterprise", "region": "EMEA", "csm": "Ieva Kalnina", "arr_band": "$250k-$500k", "slack_channel": "ext-baltic", "segment": "Bank"}
+]

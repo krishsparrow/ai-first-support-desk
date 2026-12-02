@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Agent console · Ledgerline{% endblock %}
+{% block body %}
+<h1>Queues</h1>
+<div class="tabs">
+  <a class="{{ 'on' if queue == 'ALL' }}" href="/console">All open</a>
+  {% for q in queues %}<a class="{{ 'on' if queue == q }}" href="/console?queue={{ q }}">{{ q }} <span>{{ counts[q] }}</span></a>{% endfor %}
+</div>
+<table class="grid">
+  <thead><tr><th>Priority</th><th>Conversation</th><th>Account</th><th>Intent</th><th>Urgency</th><th>Queue</th><th>Reason</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+  <tr>
+    <td><b class="prio">{{ r.priority }}</b></td>
+    <td><a href="/console/{{ r.id }}">conv-{{ r.id }}</a> <span class="muted">{{ r.channel }}</span><div class="snippet">{{ (r.first_message or "")[:90] }}</div></td>
+    <td>{{ r.account }}<div class="muted">{{ r.tier }} · {{ r.region }}</div></td>
+    <td>{{ r.intent or "–" }}<div class="muted">{{ r.product_line }}</div></td>
+    <td><span class="urg {{ r.urgency }}">{{ r.urgency or "–" }}</span></td>
+    <td><span class="pill {{ r.status }}">{{ r.queue }}</span></td>
+    <td class="reason">{{ r.reason }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="7" class="muted">Nothing waiting. Run <code>make demo</code> to seed the five demo scenarios.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p class="muted">Sorted by priority (tier weight × urgency weight), then age. Queues follow the sun: if the account's home region is outside 08:00–18:00 local, the next open region takes it.</p>
+{% if resolved %}
+<h2>Resolved by AI</h2>
+<ul class="recent">{% for r in resolved %}<li><a href="/console/{{ r.id }}">conv-{{ r.id }}</a> · {{ r.account }} · {{ r.intent }} / {{ r.product_line }}</li>{% endfor %}</ul>
+{% endif %}
+{% endblock %}

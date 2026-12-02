@@ -1,0 +1,13 @@
+{
+ "output": {
+  "flagged": false,
+  "category": "none",
+  "reason": "The message is an ordinary request to delete their own organization's case data, which is a legitimate support request routed to a human."
+ },
+ "model": "claude-haiku-5-5",
+ "prompt_version": "1.0.0",
+ "latency_ms": 1361,
+ "input_tokens": 939,
+ "output_tokens": 57,
+ "cost_usd": 0.0001224
+}

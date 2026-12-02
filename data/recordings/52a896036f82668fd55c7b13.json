@@ -1,0 +1,18 @@
+{
+ "output": {
+  "intent": "outage",
+  "product_line": "Screen",
+  "urgency": "critical",
+  "confidence": 0.95,
+  "hard_policy": false,
+  "hard_policy_reason": "",
+  "needs_engineering": true,
+  "summary": "Screen API has returned 500 errors on every call for about 20 minutes, blocking an active investigation."
+ },
+ "model": "claude-haiku-5-5",
+ "prompt_version": "1.1.0",
+ "latency_ms": 1057,
+ "input_tokens": 1950,
+ "output_tokens": 105,
+ "cost_usd": 0.0002475
+}

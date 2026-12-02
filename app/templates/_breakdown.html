@@ -1,0 +1,4 @@
+<table class="grid">
+  <thead><tr><th></th><th>Total</th><th>Resolved</th><th>Escalated</th><th>Quarantined</th><th>Deflection</th></tr></thead>
+  <tbody>{% for r in rows %}<tr><td>{{ r.name }}</td><td>{{ r.total }}</td><td>{{ r.resolved }}</td><td>{{ r.escalated }}</td><td>{{ r.quarantined }}</td><td>{{ r.deflection if r.deflection is not none else "–" }}{% if r.deflection is not none %}%{% endif %}</td></tr>{% else %}<tr><td colspan="6" class="muted">No data</td></tr>{% endfor %}</tbody>
+</table>

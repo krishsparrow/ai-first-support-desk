@@ -1,0 +1,18 @@
+{
+ "output": {
+  "intent": "how_to",
+  "product_line": "All",
+  "urgency": "normal",
+  "confidence": 0.9,
+  "hard_policy": false,
+  "hard_policy_reason": "",
+  "needs_engineering": false,
+  "summary": "Customer asks whether Ledgerline supports SCIM provisioning with Okta."
+ },
+ "model": "claude-haiku-5-5",
+ "prompt_version": "1.1.0",
+ "latency_ms": 1555,
+ "input_tokens": 1914,
+ "output_tokens": 99,
+ "cost_usd": 0.0002409
+}

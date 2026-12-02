@@ -1,0 +1,17 @@
+{
+ "output": {
+  "status": "answered",
+  "answer": "Yes. Live status for every product is at status.ledgerline.example. You can subscribe on that page for email or Slack updates, and you'll get a message when an incident opens, when it's updated and when it's resolved.",
+  "citations": [
+   "KB-012"
+  ],
+  "grounded": true,
+  "unsupported_claims": []
+ },
+ "model": "claude-sonnet-5-5",
+ "prompt_version": "1.1.0",
+ "latency_ms": 1831,
+ "input_tokens": 1694,
+ "output_tokens": 111,
+ "cost_usd": 0.004498
+}

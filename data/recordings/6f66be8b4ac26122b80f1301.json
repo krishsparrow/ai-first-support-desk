@@ -1,0 +1,17 @@
+{
+ "output": {
+  "bullets": [
+   "Customer reports alert volume dropped about 70% since yesterday with no rule changes and wants to know why / get it fixed.",
+   "Customer checked the webhook log, which shows 200 responses; no rule changes made. Request id req_8f21c provided. Nothing else tried yet by the AI.",
+   "Northwind Compliance: Enterprise tier, NA region, Exchange compliance segment, CSM Dana Ortiz. Issue began about yesterday and alert drop is ongoing for a compliance customer.",
+   "Investigate request req_8f21c and alert generation/ingestion for this account over the past ~24 hours, then escalate to engineering with findings as a suspected bug. Loop in Dana Ortiz and confirm with the customer whether the drop is ongoing.",
+   "Not auto-resolved because engineering flagged it as a bug report."
+  ]
+ },
+ "model": "claude-sonnet-5-5",
+ "prompt_version": "1.0.0",
+ "latency_ms": 3165,
+ "input_tokens": 682,
+ "output_tokens": 284,
+ "cost_usd": 0.004204
+}

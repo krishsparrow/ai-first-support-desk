@@ -1,0 +1,17 @@
+{
+ "output": {
+  "bullets": [
+   "Customer wants the Screen API restored: it has returned 500 on every call for the last 20 minutes, blocking an active investigation.",
+   "Nothing yet. Customer supplied failing request ids req_a11 and req_a12; no troubleshooting by customer or AI is recorded.",
+   "Federal Task Unit 9: Enterprise tier, NA region, public sector segment, CSM Marcus Hale. Time-sensitive: ongoing outage blocking an active investigation.",
+   "Escalate to engineering now with req_a11 and req_a12 and check for a known Screen API incident. Give the customer a status update and notify CSM Marcus Hale.",
+   "AI did not auto-resolve because the reason given is engineering: outage."
+  ]
+ },
+ "model": "claude-sonnet-5-5",
+ "prompt_version": "1.0.0",
+ "latency_ms": 10604,
+ "input_tokens": 676,
+ "output_tokens": 245,
+ "cost_usd": 0.003802
+}

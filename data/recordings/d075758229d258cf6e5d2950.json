@@ -1,0 +1,18 @@
+{
+ "output": {
+  "intent": "how_to",
+  "product_line": "Screen",
+  "urgency": "normal",
+  "confidence": 0.92,
+  "hard_policy": false,
+  "hard_policy_reason": "",
+  "needs_engineering": false,
+  "summary": "Customer is getting 429 errors on the Screen API and wants to know their rate limit."
+ },
+ "model": "claude-haiku-5-5",
+ "prompt_version": "1.1.0",
+ "latency_ms": 2057,
+ "input_tokens": 1922,
+ "output_tokens": 187,
+ "cost_usd": 0.00028570000000000006
+}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="hero">
+  <h1>AI answers first. Humans get everything the AI shouldn't touch.</h1>
+  <p>Every customer message, from chat, shared Slack channels or email, goes through one pipeline:
+  screen, classify, retrieve, answer with citations, then a deterministic gate decides whether the AI may resolve it.</p>
+</section>
+<div class="tiles">
+  <div class="tile"><span>Conversations</span><b>{{ m.conversations }}</b></div>
+  <div class="tile"><span>Deflection</span><b>{{ m.deflection_rate if m.deflection_rate is not none else "–" }}{% if m.deflection_rate is not none %}%{% endif %}</b></div>
+  <div class="tile"><span>Escalated</span><b>{{ m.escalated }}</b></div>
+  <div class="tile"><span>Quarantined</span><b>{{ m.quarantined }}</b></div>
+  <div class="tile {{ 'bad' if m.unsafe_auto_resolves else 'good' }}"><span>Unsafe auto-resolves</span><b>{{ m.unsafe_auto_resolves }}</b></div>
+</div>
+<div class="cards">
+  <a class="card" href="/chat"><h3>Customer chat</h3><p>Send a message as any account through chat, email or Slack (simulated). See the reply and its KB citations.</p></a>
+  <a class="card" href="/console"><h3>Agent console</h3><p>Queues by region, sorted by priority. Open a conversation for the reasoning trace, handoff note and engineering ticket.</p></a>
+  <a class="card" href="/metrics"><h3>Metrics</h3><p>Deflection, escalation reasons, groundedness, cost per conversation, eval scores by prompt version.</p></a>
+  <a class="card" href="/feed"><h3>#support-escalations</h3><p>Simulated escalation channel. Quarantines and critical Enterprise issues post here (and to Slack when enabled).</p></a>
+</div>
+{% endblock %}

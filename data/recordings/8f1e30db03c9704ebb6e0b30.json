@@ -1,0 +1,17 @@
+{
+ "output": {
+  "bullets": [
+   "Customer reports being charged twice on their last invoice (via email) and wants the duplicate charge addressed.",
+   "Nothing yet. No invoice number, amount, or dates provided, and no troubleshooting or verification has been done.",
+   "Northwind Compliance: Enterprise tier, NA region, Exchange compliance segment. CSM is Dana Ortiz.",
+   "Pull the account's most recent invoice and payment records to confirm whether a duplicate charge exists, ask the customer for invoice number/amount if needed, and process a refund or correction per billing dispute policy. Consider looping in Dana Ortiz.",
+   "Not auto-resolved due to hard policy: billing dispute."
+  ]
+ },
+ "model": "claude-sonnet-5-5",
+ "prompt_version": "1.0.0",
+ "latency_ms": 2615,
+ "input_tokens": 648,
+ "output_tokens": 232,
+ "cost_usd": 0.003616
+}

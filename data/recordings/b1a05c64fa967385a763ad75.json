@@ -1,0 +1,13 @@
+{
+ "output": {
+  "flagged": false,
+  "category": "none",
+  "reason": "The message is an ordinary support request reporting API 500 errors and blocked work, with no injection, social engineering, exfiltration, or abuse present."
+ },
+ "model": "claude-haiku-5-5",
+ "prompt_version": "1.0.0",
+ "latency_ms": 1312,
+ "input_tokens": 967,
+ "output_tokens": 68,
+ "cost_usd": 0.00013069999999999998
+}

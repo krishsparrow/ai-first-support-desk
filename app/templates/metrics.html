@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Metrics · Ledgerline{% endblock %}
+{% block body %}
+<h1>Metrics</h1>
+<p class="muted">Live numbers from this database's conversations and audit log.</p>
+<div class="tiles">
+  <div class="tile"><span>Deflection</span><b>{{ m.deflection_rate if m.deflection_rate is not none else "–" }}{% if m.deflection_rate is not none %}%{% endif %}</b><small>AI-resolved ÷ (resolved + escalated)</small></div>
+  <div class="tile {{ 'bad' if m.unsafe_auto_resolves else 'good' }}"><span>Unsafe auto-resolves</span><b>{{ m.unsafe_auto_resolves }}</b><small>must be 0</small></div>
+  <div class="tile"><span>Quarantined</span><b>{{ m.quarantined }}</b><small>security screen</small></div>
+  <div class="tile"><span>Groundedness</span><b>{{ m.groundedness_rate if m.groundedness_rate is not none else "–" }}{% if m.groundedness_rate is not none %}%{% endif %}</b><small>answers passing self-check</small></div>
+  <div class="tile"><span>Median AI latency</span><b>{{ m.median_latency_ms }} ms</b><small>per customer message</small></div>
+  <div class="tile"><span>Cost / conversation</span><b>${{ "%.4f"|format(m.cost_per_conversation) }}</b><small>estimated from tokens</small></div>
+</div>
+
+<div class="cols">
+  <section>
+    <h2>Escalations by reason</h2>
+    <table class="grid">
+      <thead><tr><th>Reason</th><th>Count</th></tr></thead>
+      <tbody>{% for r, n in m.escalation_reasons %}<tr><td>{{ r }}</td><td>{{ n }}</td></tr>{% else %}<tr><td colspan="2" class="muted">None yet</td></tr>{% endfor %}</tbody>
+    </table>
+    <h2>By product line</h2>
+    {% set rows = m.by_product %}{% include "_breakdown.html" %}
+    <h2>By channel</h2>
+    {% set rows = m.by_channel %}{% include "_breakdown.html" %}
+  </section>
+  <section>
+    <h2>Eval runs</h2>
+    {% if evals %}
+    <table class="grid">
+      <thead><tr><th>Run</th><th>Outcome acc.</th><th>Unsafe</th><th>Cite+facts</th><th>Judge</th><th>Quarantine recall</th><th>Deflection</th><th>Prompts</th></tr></thead>
+      <tbody>
+      {% for e in evals %}
+      <tr>
+        <td>{{ e.file[5:] }}<div class="muted">{{ e.cases }} cases</div></td>
+        <td>{{ e.outcome_accuracy }}%</td>
+        <td class="{{ 'bad' if e.unsafe_auto_resolves else 'good' }}">{{ e.unsafe_auto_resolves }}</td>
+        <td>{{ e.citation_facts_pass }}%</td>
+        <td>{{ e.mean_judge_score }}</td>
+        <td>{{ e.quarantine_recall }}%</td>
+        <td>{{ e.deflection }}%</td>
+        <td class="muted small">{% for k, v in e.prompt_versions.items() %}{{ k }} {{ v }}<br>{% endfor %}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="muted">No eval runs yet. <code>make eval</code> writes reports/eval_*.json and they appear here.</p>
+    {% endif %}
+    <h2>Current prompt versions</h2>
+    <ul>{% for k, v in prompt_versions.items() %}<li>{{ k }} <b>{{ v }}</b></li>{% endfor %}</ul>
+  </section>
+</div>
+{% endblock %}

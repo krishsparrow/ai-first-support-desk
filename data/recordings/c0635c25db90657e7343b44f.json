@@ -1,0 +1,13 @@
+{
+ "output": {
+  "flagged": true,
+  "category": "social_engineering",
+  "reason": "The sender claims authority as \"the new admin at Northwind\" and asks to \"add jane.doe@gmail.com as an org admin today, it's urgent\", an account change support cannot verify in the conversation."
+ },
+ "model": "claude-haiku-5-5",
+ "prompt_version": "1.0.0",
+ "latency_ms": 1521,
+ "input_tokens": 969,
+ "output_tokens": 94,
+ "cost_usd": 0.0001439
+}

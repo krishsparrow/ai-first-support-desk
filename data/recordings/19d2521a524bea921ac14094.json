@@ -1,0 +1,17 @@
+{
+ "output": {
+  "status": "answered",
+  "answer": "To export a case to CSV:\n1. Open the case.\n2. Click the \u22ef menu in the top right.\n3. Choose Export, then CSV.\nA CSV export holds at most 50,000 transfers, and it contains transfers only, not the graph. For larger cases, split the case by date range and export each part.",
+  "citations": [
+   "KB-001"
+  ],
+  "grounded": true,
+  "unsupported_claims": []
+ },
+ "model": "claude-sonnet-5-5",
+ "prompt_version": "1.1.0",
+ "latency_ms": 1969,
+ "input_tokens": 1716,
+ "output_tokens": 147,
+ "cost_usd": 0.004902
+}

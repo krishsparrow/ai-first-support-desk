@@ -1,0 +1,35 @@
+{
+ "output": {
+  "symptom": "Screen API returning HTTP 500 on every call for ~20 minutes (request ids req_a11, req_a12)",
+  "impact": {
+   "value": "Federal Task Unit 9 (Enterprise, Public sector, NA) cannot use the Screen API; the customer states this is blocking an active investigation.",
+   "ask_customer": null
+  },
+  "urgency_why": "Total Screen API failure (500 on every call) for an Enterprise public-sector customer, blocking an active investigation.",
+  "repro_steps": [
+   "UNKNOWN \u2014 ask customer for the steps that produce the problem"
+  ],
+  "expected": {
+   "value": "Screen API calls should succeed and return a normal response rather than a 500 error.",
+   "ask_customer": null
+  },
+  "actual": {
+   "value": "Every Screen API call returns HTTP 500 for the last ~20 minutes, per the customer.",
+   "ask_customer": null
+  },
+  "evidence": {
+   "value": "Request ids: req_a11, req_a12. HTTP 500 on every call for the last 20 minutes (customer report in Slack; no exact timestamps or response bodies provided).",
+   "ask_customer": null
+  },
+  "already_ruled_out": {
+   "value": null,
+   "ask_customer": "What have you already checked? For example: does the Ledgerline status page (status.ledgerline.example) show an incident, did the API key or its scope change or get rotated recently, and did anything change in your request format or integration before the 500s began? Also, what endpoint (single or batch) are you calling, and what exact timestamps (with timezone) did the first failures occur?"
+  }
+ },
+ "model": "claude-sonnet-5-5",
+ "prompt_version": "1.0.0",
+ "latency_ms": 4748,
+ "input_tokens": 1801,
+ "output_tokens": 503,
+ "cost_usd": 0.008632
+}

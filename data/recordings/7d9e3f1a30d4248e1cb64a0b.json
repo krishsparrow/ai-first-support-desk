@@ -1,0 +1,17 @@
+{
+ "output": {
+  "status": "answered",
+  "answer": "To set up an alert webhook in Monitor:\n1. Add an endpoint URL under Settings \u2192 Webhooks. It must be HTTPS; plain HTTP URLs are rejected.\n2. Verify each request using the HMAC-SHA256 signature in the `X-Ledgerline-Signature` header: compute the HMAC of the raw body with your webhook secret and compare.\n3. Return any 2xx status to acknowledge delivery.\nIf your endpoint does not return 2xx, Ledgerline retries 5 times with exponential backoff over about 1 hour, then marks the delivery failed in the webhook delivery log.",
+  "citations": [
+   "KB-005"
+  ],
+  "grounded": true,
+  "unsupported_claims": []
+ },
+ "model": "claude-sonnet-5-5",
+ "prompt_version": "1.1.0",
+ "latency_ms": 2419,
+ "input_tokens": 1787,
+ "output_tokens": 255,
+ "cost_usd": 0.006124
+}

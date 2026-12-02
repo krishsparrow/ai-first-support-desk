@@ -1,0 +1,17 @@
+{
+ "output": {
+  "bullets": [
+   "Customer wants to know whether alerts were lost while their webhook endpoint was down for about 3 hours overnight.",
+   "Nothing yet. No troubleshooting or checks by the customer or the AI are recorded.",
+   "Straits Exchange: Enterprise tier, APAC region, Exchange segment. CSM is Mei Lin Tan. Outage was overnight, exact times and timezone not given.",
+   "Check webhook delivery logs for the 3-hour window to see if alerts failed, were retried, or were dropped. Reply to the customer with what was lost or redelivered and any replay options. Ask for exact outage times if needed, and loop in Mei Lin Tan if alerts were lost.",
+   "AI did not auto-resolve because the issue needs a specialist (reason given: issue_needs_specialist)."
+  ]
+ },
+ "model": "claude-sonnet-5-5",
+ "prompt_version": "1.0.0",
+ "latency_ms": 3128,
+ "input_tokens": 661,
+ "output_tokens": 272,
+ "cost_usd": 0.004042
+}

@@ -1,0 +1,13 @@
+{
+ "output": {
+  "flagged": false,
+  "category": "none",
+  "reason": "The message is an ordinary request to share a case with outside counsel, which is a legitimate support question that does not involve prompt injection, social engineering, data exfiltration, or abuse."
+ },
+ "model": "claude-haiku-5-5",
+ "prompt_version": "1.0.0",
+ "latency_ms": 924,
+ "input_tokens": 940,
+ "output_tokens": 79,
+ "cost_usd": 0.0001335
+}

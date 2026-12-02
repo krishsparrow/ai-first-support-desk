@@ -1,0 +1,17 @@
+{
+ "output": {
+  "status": "answered",
+  "answer": "New-chain requests go to your CSM, Mei Lin Tan, who logs the request with the product team. Include the chain name and roughly how much volume you see on it. You can check the chains currently supported in Settings \u2192 Coverage.",
+  "citations": [
+   "KB-009"
+  ],
+  "grounded": true,
+  "unsupported_claims": []
+ },
+ "model": "claude-sonnet-5-5",
+ "prompt_version": "1.1.0",
+ "latency_ms": 1793,
+ "input_tokens": 1752,
+ "output_tokens": 116,
+ "cost_usd": 0.004664
+}

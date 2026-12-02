@@ -1,0 +1,19 @@
+<div class="thread-head">
+  <b>conv-{{ convo.id }}</b> · {{ convo.channel }}
+  <span class="pill {{ convo.status }}">{{ convo.status }}</span>
+  {% if convo.queue %}<span class="muted">queue {{ convo.queue }}</span>{% endif %}
+  <a href="/console/{{ convo.id }}">open in agent console →</a>
+</div>
+<div class="thread">
+  {% for m in msgs %}
+  <div class="msg {{ m.author }}">
+    <div class="who">{{ {"customer": "Customer", "ai": "Ledgerline AI", "agent": "Specialist"}[m.author] }}</div>
+    <div class="text">{{ m.text }}</div>
+    {% set cites = m.citations | fromjson %}
+    {% if cites %}<div class="cites">Sources: {% for c in cites %}<span class="kb">{{ c }}</span>{% endfor %}</div>{% endif %}
+  </div>
+  {% endfor %}
+  {% if convo.status == "quarantined" %}
+  <div class="notice">This conversation was quarantined by the security screen. The AI does not reply; a specialist reviews it.</div>
+  {% endif %}
+</div>

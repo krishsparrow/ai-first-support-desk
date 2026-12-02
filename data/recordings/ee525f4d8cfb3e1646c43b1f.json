@@ -1,0 +1,17 @@
+{
+ "output": {
+  "status": "answered",
+  "answer": "Your Growth plan has the Standard limit of 100 requests/second on the Screen API. Going over it returns a 429 with a `Retry-After` header giving the number of seconds to wait before retrying. If you are screening many addresses, the batch endpoint accepts up to 1,000 addresses per call and counts as one request.",
+  "citations": [
+   "KB-008"
+  ],
+  "grounded": true,
+  "unsupported_claims": []
+ },
+ "model": "claude-sonnet-5-5",
+ "prompt_version": "1.1.0",
+ "latency_ms": 2005,
+ "input_tokens": 1614,
+ "output_tokens": 148,
+ "cost_usd": 0.004708
+}

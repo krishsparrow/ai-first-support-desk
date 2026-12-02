@@ -1,0 +1,17 @@
+{
+ "output": {
+  "bullets": [
+   "Customer wants to know if a case can be exported directly into their Palantir instance.",
+   "Nothing yet. No troubleshooting or KB answer provided; this is the customer's first message.",
+   "Northwind Compliance, Enterprise tier, NA region, Exchange compliance segment. CSM: Dana Ortiz. No time-sensitive details stated.",
+   "Check internally (product/integrations) whether a direct Palantir export or integration exists, then reply to the customer in Slack with the answer or available alternatives. Consider looping in Dana Ortiz if this is a feature request.",
+   "AI did not auto-resolve because no knowledge base answer was found (no_kb_answer)."
+  ]
+ },
+ "model": "claude-sonnet-5-5",
+ "prompt_version": "1.0.0",
+ "latency_ms": 6206,
+ "input_tokens": 649,
+ "output_tokens": 228,
+ "cost_usd": 0.003578
+}

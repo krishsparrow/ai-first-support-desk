@@ -1,0 +1,18 @@
+{
+ "output": {
+  "intent": "policy_sensitive",
+  "product_line": "Trace",
+  "urgency": "high",
+  "confidence": 0.75,
+  "hard_policy": true,
+  "hard_policy_reason": "Law-enforcement/subpoena request and evidence sufficiency determination",
+  "needs_engineering": false,
+  "summary": "Customer preparing a subpoena response asks Ledgerline to confirm whether their evidence package is sufficient."
+ },
+ "model": "claude-haiku-5-5",
+ "prompt_version": "1.1.0",
+ "latency_ms": 2239,
+ "input_tokens": 1933,
+ "output_tokens": 423,
+ "cost_usd": 0.00040480000000000003
+}

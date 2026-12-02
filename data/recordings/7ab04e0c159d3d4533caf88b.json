@@ -1,0 +1,18 @@
+{
+ "output": {
+  "intent": "how_to",
+  "product_line": "Trace",
+  "urgency": "normal",
+  "confidence": 0.95,
+  "hard_policy": false,
+  "hard_policy_reason": "",
+  "needs_engineering": false,
+  "summary": "Customer wants to know how to export a case to CSV and whether there is a size limit on the export."
+ },
+ "model": "claude-haiku-5-5",
+ "prompt_version": "1.1.0",
+ "latency_ms": 1503,
+ "input_tokens": 1924,
+ "output_tokens": 102,
+ "cost_usd": 0.0002434
+}

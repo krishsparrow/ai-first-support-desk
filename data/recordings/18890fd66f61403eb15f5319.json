@@ -1,0 +1,18 @@
+{
+ "output": {
+  "intent": "feedback",
+  "product_line": "All",
+  "urgency": "low",
+  "confidence": 0.92,
+  "hard_policy": false,
+  "hard_policy_reason": "",
+  "needs_engineering": false,
+  "summary": "Customer asks Ledgerline to add support for a new L2 blockchain they are seeing often."
+ },
+ "model": "claude-haiku-5-5",
+ "prompt_version": "1.1.0",
+ "latency_ms": 1345,
+ "input_tokens": 1926,
+ "output_tokens": 173,
+ "cost_usd": 0.0002791
+}

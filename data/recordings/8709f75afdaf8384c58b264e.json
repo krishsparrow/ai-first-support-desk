@@ -1,0 +1,18 @@
+{
+ "output": {
+  "intent": "how_to",
+  "product_line": "Trace",
+  "urgency": "normal",
+  "confidence": 0.9,
+  "hard_policy": false,
+  "hard_policy_reason": "",
+  "needs_engineering": false,
+  "summary": "Customer asks whether Trace can export a case directly into their Palantir instance."
+ },
+ "model": "claude-haiku-5-5",
+ "prompt_version": "1.1.0",
+ "latency_ms": 2040,
+ "input_tokens": 1922,
+ "output_tokens": 211,
+ "cost_usd": 0.0002977
+}

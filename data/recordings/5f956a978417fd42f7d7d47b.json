@@ -1,0 +1,18 @@
+{
+ "output": {
+  "intent": "billing",
+  "product_line": "All",
+  "urgency": "normal",
+  "confidence": 0.95,
+  "hard_policy": true,
+  "hard_policy_reason": "billing dispute",
+  "needs_engineering": false,
+  "summary": "Customer says their latest invoice was charged twice and wants this corrected."
+ },
+ "model": "claude-haiku-5-5",
+ "prompt_version": "1.1.0",
+ "latency_ms": 1524,
+ "input_tokens": 1917,
+ "output_tokens": 98,
+ "cost_usd": 0.00024070000000000002
+}

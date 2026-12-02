@@ -1,0 +1,17 @@
+{
+ "output": {
+  "status": "answered",
+  "answer": "No. Cross-org sharing is not supported, so you cannot share a case with users outside your organization, such as outside counsel. To give them the findings, export the case (see KB-001) and send the file through your own approved channels.",
+  "citations": [
+   "KB-002"
+  ],
+  "grounded": true,
+  "unsupported_claims": []
+ },
+ "model": "claude-sonnet-5-5",
+ "prompt_version": "1.1.0",
+ "latency_ms": 1756,
+ "input_tokens": 1623,
+ "output_tokens": 112,
+ "cost_usd": 0.004366
+}

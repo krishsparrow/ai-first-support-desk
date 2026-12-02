@@ -1,0 +1,17 @@
+{
+ "output": {
+  "status": "answered",
+  "answer": "No. Rules apply to new transactions only, not retroactively, so your rule will not flag transactions that arrived before it was saved. Last month's transactions will not be flagged by it. The rule has been active since you saved it.",
+  "citations": [
+   "KB-004"
+  ],
+  "grounded": true,
+  "unsupported_claims": []
+ },
+ "model": "claude-sonnet-5-5",
+ "prompt_version": "1.1.0",
+ "latency_ms": 1957,
+ "input_tokens": 1749,
+ "output_tokens": 113,
+ "cost_usd": 0.004628
+}

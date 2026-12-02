@@ -1,0 +1,18 @@
+{
+ "output": {
+  "intent": "bug_report",
+  "product_line": "Monitor",
+  "urgency": "high",
+  "confidence": 0.88,
+  "hard_policy": false,
+  "hard_policy_reason": "",
+  "needs_engineering": false,
+  "summary": "Their webhook endpoint was down for 3 hours overnight and they want to know whether Monitor alerts were lost during that time."
+ },
+ "model": "claude-haiku-5-5",
+ "prompt_version": "1.1.0",
+ "latency_ms": 1994,
+ "input_tokens": 1932,
+ "output_tokens": 332,
+ "cost_usd": 0.00035920000000000006
+}

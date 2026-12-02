@@ -1,0 +1,17 @@
+{
+ "output": {
+  "bullets": [
+   "Customer wants confirmation that their evidence package is sufficient for a subpoena response.",
+   "Nothing yet. No evidence package contents or details appear in the thread, and the AI gave no determination.",
+   "Federal Task Unit 9, Enterprise tier, NA region, public sector. CSM: Marcus Hale. Subpoena response is likely time-sensitive, but no deadline was stated.",
+   "Review the request per law-enforcement/subpoena handling procedure and involve legal/compliance as required. Ask the customer to send the evidence package and any subpoena deadline. Loop in CSM Marcus Hale. Do not give a sufficiency determination until reviewed.",
+   "Not auto-resolved due to hard policy: law-enforcement/subpoena request and evidence sufficiency determination."
+  ]
+ },
+ "model": "claude-sonnet-5-5",
+ "prompt_version": "1.0.0",
+ "latency_ms": 2691,
+ "input_tokens": 683,
+ "output_tokens": 268,
+ "cost_usd": 0.004046
+}
