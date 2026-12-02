@@ -1,6 +1,8 @@
 # Support Systems & AI: work samples
 
-I own the support CRM platform for a large consumer internet company's global support organization, about 1,400 vendor agents. This repo collects two production case studies, my 30/60/90 plan for an AI-first support function, and a working AI-first support desk.
+*Details are generalized and some figures rounded to respect my current employer's confidentiality.*
+
+I own the support CRM platform for a large consumer internet company's global support organization, more than a thousand vendor agents. This repo collects two production case studies, my 30/60/90 plan for an AI-first support function, and a working AI-first support desk.
 
 ## Demo video (3 min)
 
@@ -8,8 +10,8 @@ I own the support CRM platform for a large consumer internet company's global su
 
 ## Case studies
 
-- **[AI intent detection for email support](case-studies/email-intent-detection.md).** A real-time LLM screen inside a third-party CRM, built and shipped in about two weeks. It screens 500,000+ emails a month at about 90% precision and has processed 2.5M+ cases since launch. False positives fell about 50%. When attackers adapted after launch, I patched a bypass in under 24 hours, and there have been no confirmed escapes since.
-- **[LLM document validation for regulatory review](case-studies/llm-document-validation.md).** For a regulatory operations team, I went from watching the workflow to an approved prototype in 12 hours. In production it runs at 95%+ accuracy and auto-closes 50%+ of about 7,000 cases a month, halving an 8-person team's manual work. It's paired with a governed prompt playground, so specialists can improve the AI without an engineering release.
+- **[AI intent detection for email support](case-studies/email-intent-detection.md).** A real-time LLM screen inside a third-party CRM, built and shipped in about two weeks. It screens hundreds of thousands of emails a month at about 90% precision and has processed millions of cases since launch. False positives fell about 50%. When attackers adapted after launch, I patched a bypass in under 24 hours, and there have been no confirmed escapes since.
+- **[LLM document validation for regulatory review](case-studies/llm-document-validation.md).** For a regulatory operations team, I went from watching the workflow to an approved prototype in 12 hours. In production it runs at 95%+ accuracy and auto-closes 50%+ of monthly cases, halving the review team's manual work. It's paired with a governed prompt playground, so specialists can improve the AI without an engineering release.
 
 ## 30/60/90 plan
 
@@ -91,7 +93,7 @@ Full reports, with per-case results, a confusion matrix, prompt versions, cost a
 
 - **The auto-resolve gate is plain Python, not an LLM.** Every rule can be read out loud to Legal or Security: hard policy goes to a human; engineering issues go to Engineering; low confidence, no citation, a citation outside the retrieved articles, or a failed groundedness check all go to a human. ([app/gate.py](app/gate.py))
 - **Fail closed, everywhere.** Every Claude call returns JSON validated by a Pydantic model. A bad parse gets one retry, then the conversation escalates. That includes a failed screen, a refusal or a timeout. Nothing fails open. ([app/llm.py](app/llm.py))
-- **Screen every message, not just the first.** This is the lesson from my email case study, where attackers waited for a ticket to be claimed or reopened a solved thread.
+- **Screen every message, not just the first.** This is the lesson from my email case study: attackers adapt, so one check at the start isn't enough.
 - **A cheap model where it's enough, a strong model where it matters.** Haiku screens, classifies and judges. Sonnet writes answers, handoff notes and tickets. Hard-policy and engineering cases skip the answer call entirely. Cost per conversation is on the dashboard.
 - **Claude fills the ticket; Python formats it.** The escalation layout can't drift. A field the customer didn't give becomes a specific question to ask them, never an invented value. The eval checks that every request id in a ticket appears in the conversation.
 - **BM25, not embeddings.** For 12 short articles, keyword retrieval is transparent and good enough: every result can be explained. I'd switch to hybrid retrieval when the KB grows past a few hundred articles, or when paraphrase misses show up in the eval.

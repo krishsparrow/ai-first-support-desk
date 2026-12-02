@@ -1,6 +1,8 @@
 # LLM document validation for regulatory review
 
-**A large consumer internet company.** A regulatory operations team reviewed documents by hand. The 8-person team worked through about 7,000 cases a month.
+*Details are generalized and some figures rounded to respect my current employer's confidentiality.*
+
+**A large consumer internet company.** A regulatory operations team reviewed documents by hand. The team worked through thousands of cases a month.
 
 ## Context
 
@@ -31,8 +33,8 @@ I paired it with a governed prompt playground: prompt versioning, side-by-side s
 | Metric | Result |
 |---|---|
 | Accuracy in production | 95%+ |
-| Cases auto-closed | 50%+ of about 7,000 a month |
-| Manual workload | halved for an 8-person team |
+| Cases auto-closed | 50%+ of monthly volume |
+| Manual workload | halved for the review team |
 | Observation to approved prototype | 12 hours |
 
 ## Where this shows up in the Ledgerline demo
